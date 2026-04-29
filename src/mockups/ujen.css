@@ -1,0 +1,874 @@
+.ujen-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(43, 134, 75, 0.32), transparent 28%),
+    radial-gradient(circle at 80% 8%, rgba(188, 229, 152, 0.18), transparent 24%),
+    linear-gradient(145deg, #050505 0%, #101312 35%, #1a201d 100%);
+  color: #f3f7f0;
+  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+}
+
+.ujen-page::before,
+.ujen-page::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.ujen-page::before {
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 0 7%, rgba(188, 229, 152, 0.05) 7% 7.2%, transparent 7.2% 100%),
+    linear-gradient(0deg, transparent 0 82%, rgba(43, 134, 75, 0.07) 82% 82.2%, transparent 82.2% 100%);
+  opacity: 0.9;
+}
+
+.ujen-page::after {
+  top: 132px;
+  right: -80px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 1px solid rgba(188, 229, 152, 0.14);
+  box-shadow:
+    0 0 0 36px rgba(43, 134, 75, 0.03),
+    0 0 0 88px rgba(43, 134, 75, 0.025);
+}
+
+.ujen-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.038) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 92%);
+}
+
+.ujen-shell {
+  position: relative;
+  width: min(1240px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 18px 0 64px;
+}
+
+.ujen-header,
+.ujen-footer,
+.ujen-actions,
+.ujen-language,
+.ujen-brandlock,
+.ujen-card-label,
+.ujen-cta-actions,
+.ujen-contact-stack span,
+.ujen-product-topline,
+.ujen-ticker-track,
+.ujen-micro-facts,
+.ujen-footer-brand {
+  display: flex;
+  align-items: center;
+}
+
+.ujen-header,
+.ujen-footer {
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ujen-header {
+  justify-content: space-between;
+  padding: 4px 0 18px;
+}
+
+.ujen-brandlock {
+  justify-content: center;
+  gap: 20px;
+}
+
+.ujen-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(229, 244, 236, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(243, 247, 240, 0.65);
+  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.ujen-back-btn:hover {
+  color: #f3f7f0;
+  border-color: rgba(188, 229, 152, 0.3);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.ujen-language {
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid rgba(229, 244, 236, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ujen-language button {
+  border: 0;
+  background: transparent;
+  color: rgba(243, 247, 240, 0.68);
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.ujen-language button.is-active {
+  background: #f3f7f0;
+  color: #151515;
+}
+
+.ujen-brandmark {
+  width: 160px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 0;
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
+  box-shadow: 0 18px 28px rgba(0, 0, 0, 0.2);
+}
+
+.ujen-brandmark img {
+  max-width: 78%;
+  max-height: 70%;
+  object-fit: contain;
+}
+
+.ujen-main {
+  display: grid;
+  gap: 26px;
+}
+
+.ujen-ticker {
+  overflow: hidden;
+  border-top: 1px solid rgba(188, 229, 152, 0.2);
+  border-bottom: 1px solid rgba(188, 229, 152, 0.2);
+  background: linear-gradient(90deg, rgba(43, 134, 75, 0.22), rgba(43, 134, 75, 0.06));
+}
+
+.ujen-ticker-track {
+  gap: 18px;
+  padding: 12px 18px;
+  min-width: max-content;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  color: #d7f0ca;
+  font-weight: 700;
+}
+
+.ujen-ticker-track span::after {
+  content: " /";
+  margin-left: 18px;
+  color: rgba(188, 229, 152, 0.45);
+}
+
+.ujen-hero,
+.ujen-profile,
+.ujen-architecture,
+.ujen-products,
+.ujen-applications,
+.ujen-buyers,
+.ujen-company,
+.ujen-cta {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(229, 244, 236, 0.08);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+  box-shadow:
+    0 26px 60px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.ujen-hero::before,
+.ujen-products::before,
+.ujen-company::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 180px;
+  height: 10px;
+  background: linear-gradient(90deg, #bce598, #2b864b);
+}
+
+.ujen-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+  gap: 24px;
+  padding: 42px;
+}
+
+.ujen-kicker,
+.ujen-section-head p {
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #bce598;
+}
+
+.ujen-hero h1,
+.ujen-section-head h2,
+.ujen-cta h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.ujen-hero h1 {
+  font-size: clamp(3.4rem, 8vw, 7.4rem);
+  max-width: 10ch;
+  text-wrap: balance;
+}
+
+.ujen-lead {
+  margin-top: 20px;
+  max-width: 54ch;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: rgba(243, 247, 240, 0.9);
+}
+
+.ujen-actions {
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+.ujen-button {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 22px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.82rem;
+}
+
+.ujen-button-primary {
+  background: linear-gradient(135deg, #2b864b, #bce598);
+  color: #050505;
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%);
+}
+
+.ujen-button-secondary {
+  color: #f3f7f0;
+  border: 1px solid rgba(188, 229, 152, 0.22);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ujen-top-note,
+.ujen-section-body,
+.ujen-profile-card p,
+.ujen-profile-text p,
+.ujen-product-card p,
+.ujen-company p,
+.ujen-cta p,
+.ujen-signal-card p,
+.ujen-buyer-card li {
+  color: rgba(229, 244, 236, 0.76);
+}
+
+.ujen-top-note {
+  margin-top: 22px;
+  max-width: 52ch;
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+.ujen-micro-facts {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.ujen-micro-facts span,
+.ujen-product-card li,
+.ujen-chip {
+  border: 1px solid rgba(188, 229, 152, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+}
+
+.ujen-micro-facts span:nth-child(2) {
+  transform: rotate(-2deg);
+}
+
+.ujen-micro-facts span:nth-child(3) {
+  transform: rotate(2deg);
+}
+
+.ujen-hero-panel {
+  display: grid;
+}
+
+.ujen-hero-montage {
+  position: relative;
+  min-height: 620px;
+}
+
+.ujen-montage-image {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid rgba(229, 244, 236, 0.1);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+}
+
+.ujen-montage-image img,
+.ujen-product-image,
+.ujen-application-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ujen-montage-image-main {
+  top: 10px;
+  right: 0;
+  width: 78%;
+  height: 70%;
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 82% 100%, 0 100%);
+}
+
+.ujen-montage-image-tilt {
+  left: 4%;
+  bottom: 8%;
+  width: 54%;
+  height: 34%;
+  transform: rotate(-8deg);
+}
+
+.ujen-signal-card {
+  background: rgba(6, 6, 6, 0.58);
+  border: 1px solid rgba(188, 229, 152, 0.14);
+  backdrop-filter: blur(10px);
+}
+
+.ujen-signal-card-float {
+  position: absolute;
+  right: 12%;
+  top: 56%;
+  width: min(320px, 72%);
+  padding: 22px;
+}
+
+.ujen-signal-card-score {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 180px;
+  padding: 18px;
+  transform: translateY(24px);
+}
+
+.ujen-signal-card span,
+.ujen-stat-card span {
+  display: block;
+  color: #bce598;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+}
+
+.ujen-signal-card strong,
+.ujen-stat-card strong {
+  display: block;
+  margin-top: 12px;
+  line-height: 1;
+}
+
+.ujen-signal-card-float strong {
+  font-size: 1.45rem;
+  line-height: 1.22;
+}
+
+.ujen-signal-card-score strong {
+  font-size: 4.7rem;
+  color: #dff6d2;
+}
+
+.ujen-signal-card-score p {
+  margin-top: 14px;
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.ujen-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.ujen-stat-card {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 22px 22px;
+  border: 1px solid rgba(188, 229, 152, 0.16);
+  background: linear-gradient(135deg, rgba(43, 134, 75, 0.2), rgba(255, 255, 255, 0.025));
+}
+
+.ujen-stat-card::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(188, 229, 152, 0.12);
+  border-radius: 50%;
+}
+
+.ujen-stat-card strong {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+}
+
+.ujen-profile,
+.ujen-products,
+.ujen-buyers,
+.ujen-company {
+  padding: 36px;
+}
+
+.ujen-section-head h2,
+.ujen-cta h2 {
+  font-size: clamp(2rem, 4vw, 3.3rem);
+}
+
+.ujen-profile-layout,
+.ujen-application-layout,
+.ujen-buyer-columns,
+.ujen-company-layout {
+  display: grid;
+  gap: 20px;
+}
+
+.ujen-profile-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 0.9fr);
+  margin-top: 26px;
+}
+
+.ujen-profile-text {
+  position: relative;
+  padding: 26px;
+  background: rgba(255, 255, 255, 0.025);
+  border-left: 5px solid #2b864b;
+}
+
+.ujen-profile-text p,
+.ujen-section-body,
+.ujen-cta p,
+.ujen-company p,
+.ujen-product-card p,
+.ujen-buyer-card li {
+  line-height: 1.8;
+}
+
+.ujen-profile-cards {
+  display: grid;
+  gap: 14px;
+}
+
+.ujen-profile-card,
+.ujen-product-card,
+.ujen-buyer-card {
+  border: 1px solid rgba(229, 244, 236, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ujen-profile-card {
+  padding: 20px;
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 95% 100%, 0 100%);
+}
+
+.ujen-profile-card h3,
+.ujen-product-topline h3,
+.ujen-architecture-grid h3,
+.ujen-buyer-card ul {
+  font-size: 1rem;
+}
+
+.ujen-profile-card h3,
+.ujen-product-topline h3,
+.ujen-architecture-grid h3 {
+  margin-bottom: 10px;
+}
+
+.ujen-architecture,
+.ujen-applications,
+.ujen-cta {
+  padding: 38px;
+}
+
+.ujen-architecture-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.ujen-architecture-grid article {
+  padding: 22px 18px 22px;
+  background:
+    linear-gradient(180deg, rgba(43, 134, 75, 0.2), rgba(255, 255, 255, 0.025)),
+    rgba(255, 255, 255, 0.03);
+  border-top: 1px solid rgba(188, 229, 152, 0.2);
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%);
+}
+
+.ujen-architecture-grid svg,
+.ujen-card-label svg,
+.ujen-contact-stack svg {
+  color: #bce598;
+}
+
+.ujen-products .ujen-section-body,
+.ujen-company .ujen-section-head,
+.ujen-buyers .ujen-section-body {
+  max-width: 72ch;
+}
+
+.ujen-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.ujen-product-card {
+  padding: 16px 16px 22px;
+}
+
+.ujen-product-card:nth-child(2),
+.ujen-product-card:nth-child(4) {
+  transform: translateY(28px);
+}
+
+.ujen-product-image-wrap {
+  overflow: hidden;
+  height: 240px;
+  margin-bottom: 18px;
+}
+
+.ujen-product-topline {
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.ujen-product-topline span {
+  min-width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #2b864b, #5da16f);
+  color: #f3f7f0;
+  font-weight: 800;
+  clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%);
+}
+
+.ujen-product-card ul,
+.ujen-buyer-card ul {
+  list-style: none;
+}
+
+.ujen-product-card ul {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ujen-applications {
+  padding-bottom: 42px;
+}
+
+.ujen-application-layout {
+  grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+  align-items: start;
+  margin-top: 24px;
+}
+
+.ujen-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.ujen-chip:nth-child(odd) {
+  transform: rotate(-1.5deg);
+}
+
+.ujen-chip:nth-child(even) {
+  transform: rotate(1.2deg);
+}
+
+.ujen-application-visual {
+  overflow: hidden;
+  min-height: 430px;
+  border: 1px solid rgba(188, 229, 152, 0.14);
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 87% 100%, 0 100%);
+}
+
+.ujen-buyers {
+  display: grid;
+  gap: 24px;
+}
+
+.ujen-buyer-columns {
+  grid-template-columns: 1fr 1fr;
+}
+
+.ujen-buyer-card {
+  padding: 22px;
+}
+
+.ujen-card-label {
+  gap: 8px;
+  margin-bottom: 16px;
+  color: #bce598;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.ujen-buyer-card ul {
+  display: grid;
+  gap: 10px;
+}
+
+.ujen-company-layout {
+  grid-template-columns: 260px minmax(0, 1fr);
+  margin-top: 26px;
+  align-items: start;
+}
+
+.ujen-company-stamp {
+  position: sticky;
+  top: 18px;
+  padding: 18px;
+  background: linear-gradient(180deg, rgba(43, 134, 75, 0.24), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(188, 229, 152, 0.16);
+  transform: rotate(-5deg);
+}
+
+.ujen-company-stamp span {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #bce598;
+}
+
+.ujen-company-stamp strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.ujen-copy-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.ujen-copy-columns p {
+  padding-top: 18px;
+  border-top: 1px solid rgba(188, 229, 152, 0.16);
+}
+
+.ujen-cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 26px;
+  align-items: center;
+}
+
+.ujen-cta-actions {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.ujen-contact-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.ujen-contact-stack span {
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.ujen-footer {
+  padding-top: 24px;
+  margin-top: 18px;
+  border-top: 1px solid rgba(188, 229, 152, 0.16);
+  font-size: 0.86rem;
+  color: rgba(229, 244, 236, 0.72);
+}
+
+.ujen-footer-brand {
+  gap: 16px;
+}
+
+.ujen-footer-brand img {
+  width: 118px;
+  height: auto;
+  object-fit: contain;
+}
+
+.ujen-footer span {
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #bce598;
+}
+
+.ujen-card-ticker-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 14px;
+  min-width: max-content;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #d7f0ca;
+  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+  animation: ujenCardTicker 10s linear infinite;
+}
+
+@keyframes ujenCardTicker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 1100px) {
+  .ujen-hero,
+  .ujen-profile-layout,
+  .ujen-application-layout,
+  .ujen-company-layout,
+  .ujen-cta,
+  .ujen-copy-columns,
+  .ujen-buyer-columns,
+  .ujen-product-grid,
+  .ujen-architecture-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ujen-hero {
+    padding: 34px;
+  }
+
+  .ujen-hero h1 {
+    max-width: none;
+  }
+
+  .ujen-hero-montage {
+    min-height: 520px;
+  }
+
+  .ujen-company-stamp {
+    position: relative;
+    top: auto;
+    transform: none;
+  }
+
+  .ujen-product-card:nth-child(2),
+  .ujen-product-card:nth-child(4) {
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .ujen-shell {
+    width: min(100% - 22px, 1240px);
+    padding-bottom: 48px;
+  }
+
+  .ujen-hero,
+  .ujen-profile,
+  .ujen-architecture,
+  .ujen-products,
+  .ujen-applications,
+  .ujen-buyers,
+  .ujen-company,
+  .ujen-cta {
+    padding: 24px;
+  }
+
+  .ujen-hero {
+    gap: 20px;
+  }
+
+  .ujen-hero-montage {
+    min-height: 420px;
+  }
+
+  .ujen-montage-image-main {
+    width: 86%;
+    height: 64%;
+  }
+
+  .ujen-montage-image-tilt {
+    width: 62%;
+    height: 30%;
+  }
+
+  .ujen-signal-card-float {
+    right: 6%;
+    top: 54%;
+    width: 68%;
+  }
+
+  .ujen-signal-card-score {
+    width: 146px;
+  }
+
+  .ujen-stats,
+  .ujen-chip-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ujen-product-image-wrap {
+    height: 200px;
+  }
+
+  .ujen-application-visual {
+    min-height: 300px;
+  }
+
+  .ujen-footer,
+  .ujen-footer-brand {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

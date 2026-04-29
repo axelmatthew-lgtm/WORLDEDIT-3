@@ -14,6 +14,8 @@ import BoldMockup from './mockups/BoldMockup'
 import CreativeMockup from './mockups/CreativeMockup'
 import CorporateMockup from './mockups/CorporateMockup'
 import ChainSafelyPage from './mockups/ChainSafelyPage'
+import UjenPage from './mockups/UjenPage'
+import HuibaoPage from './mockups/HuibaoPage'
 
 export default function App() {
   return (
@@ -29,6 +31,8 @@ export default function App() {
           <Route path="/project/aikwang" element={<AiKwangPage />} />
           <Route path="/project/gemterminal" element={<GemTerminalPage />} />
           <Route path="/project/chainsafely" element={<ChainSafelyPage />} />
+          <Route path="/project/ujen" element={<UjenPage />} />
+          <Route path="/project/huibao" element={<HuibaoPage />} />
           <Route path="/project/:id" element={<ProjectPage />} />
           <Route path="/minimal" element={<MinimalMockup />} />
           <Route path="/bold" element={<BoldMockup />} />
